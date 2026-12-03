@@ -14,7 +14,7 @@ const fs = require("fs");
 let SSOT = {};
 let model = process.env.SOAJS_SERVICE_MODEL || "mongo";
 const BLs = ["git"];
-const DLs = ["bitbucket", "github", "bitbucket_enterprise"];
+const DLs = ["github"];
 
 let BL = {
 	init: init,

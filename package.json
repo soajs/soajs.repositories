@@ -28,7 +28,6 @@
     "grunt-jsdoc": "2.4.1",
     "grunt-mocha-test": "0.13.3",
     "mocha": "11.7.5",
-    "nock": "14.0.11",
     "request": "2.88.2",
     "soajs.controller": "4.3.22",
     "soajs.marketplace": "1.1.16",
