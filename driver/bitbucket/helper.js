@@ -7,7 +7,7 @@
  */
 
 "use strict";
-const request = require('request');
+const request = require("../../lib/request.js");
 const async = require('async');
 const crypto = require("crypto");
 
