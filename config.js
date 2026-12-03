@@ -341,18 +341,6 @@ module.exports = {
 						"type": "string",
 						"enum": ["public", "private"]
 					}
-				},
-				"oauthKey": {
-					"source": ['body.oauthKey'],
-					"validation": {
-						"type": "string"
-					}
-				},
-				"oauthSecret": {
-					"source": ['body.oauthSecret'],
-					"validation": {
-						"type": "string"
-					}
 				}
 			},
 			"/git/repos": {
@@ -455,18 +443,6 @@ module.exports = {
 				},
 				"token": {
 					"source": ['body.token'],
-					"validation": {
-						"type": "string"
-					}
-				},
-				"oauthKey": {
-					"source": ['body.oauthKey'],
-					"validation": {
-						"type": "string"
-					}
-				},
-				"oauthSecret": {
-					"source": ['body.oauthSecret'],
 					"validation": {
 						"type": "string"
 					}
