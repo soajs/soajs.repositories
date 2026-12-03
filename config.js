@@ -25,10 +25,9 @@ module.exports = {
 	"oauth": true,
 	"extKeyRequired": true,
 	
-	"tags": ["github", "bitbucket", "private", "public"],
+	"tags": ["github", "private", "public"],
 	"attributes": {
-		"github": ["personal", "organization", "twitter", "github"],
-		"bitbucket": ["saas", "enterprise", "projects"]
+		"github": ["personal", "organization", "twitter", "github"]
 	},
 	"program": ["soajs"],
 	"documentation": {
@@ -37,41 +36,7 @@ module.exports = {
 	},
 	
 	"gitAccounts": {
-		"github" : {},
-		"bitbucket": {
-			"apiDomain": 'https://api.bitbucket.org/2.0',
-			"routes": {
-				"validateUser": '/workspaces/%USERNAME%',
-				"getAllRepos": '/repositories/%USERNAME%',
-				"getUserTeams": '/user/permissions/teams',
-				"getContent": '/repositories/%USERNAME%/%REPO_NAME%/src/%BRANCH%/%FILE_PATH%',
-				"getBranches": '/repositories/%USERNAME%/%REPO_NAME%/refs/branches',
-				"getTags": '/repositories/%USERNAME%/%REPO_NAME%/refs/tags',
-				"getBranch": '/repositories/%USERNAME%/%REPO_NAME%/refs/branches/%BRANCH%',
-				"getTag": '/repositories/%USERNAME%/%REPO_NAME%/refs/tags/%BRANCH%'
-			},
-			"oauth": {
-				"domain": 'https://bitbucket.org/site/oauth2/access_token'
-			},
-			"hash": {
-				"algorithm": "sha256"
-			}
-		},
-		"bitbucket_enterprise": {
-			"apiDomain": '%PROVIDER_DOMAIN%/rest/api/1.0',
-			"routes": {
-				"validateUser": '/users/%USERNAME%',
-				"getUserProjects": '/projects',
-				"getAllRepos": '/repos',
-				"getContent": '/projects/%PROJECT_NAME%/repos/%REPO_NAME%/browse',
-				"getBranches": '/projects/%PROJECT_NAME%/repos/%REPO_NAME%/branches',
-				"getTags": '/projects/%PROJECT_NAME%/repos/%REPO_NAME%/tags',
-				"getTag": '/projects/%PROJECT_NAME%/repos/%REPO_NAME%/tags/%TAG_NAME%'
-			},
-			"hash": {
-				"algorithm": "sha256"
-			},
-		}
+		"github" : {}
 	},
 	"interConnect": [{
 		"name": "marketplace",
@@ -351,7 +316,7 @@ module.exports = {
 					"required": true,
 					"validation": {
 						"type": "string",
-						"enum": ["github", "bitbucket", "bitbucket_enterprise"]
+						"enum": ["github"]
 					}
 				},
 				"domain": {
@@ -375,18 +340,6 @@ module.exports = {
 					"validation": {
 						"type": "string",
 						"enum": ["public", "private"]
-					}
-				},
-				"oauthKey": {
-					"source": ['body.oauthKey'],
-					"validation": {
-						"type": "string"
-					}
-				},
-				"oauthSecret": {
-					"source": ['body.oauthSecret'],
-					"validation": {
-						"type": "string"
 					}
 				}
 			},
@@ -490,18 +443,6 @@ module.exports = {
 				},
 				"token": {
 					"source": ['body.token'],
-					"validation": {
-						"type": "string"
-					}
-				},
-				"oauthKey": {
-					"source": ['body.oauthKey'],
-					"validation": {
-						"type": "string"
-					}
-				},
-				"oauthSecret": {
-					"source": ['body.oauthSecret'],
 					"validation": {
 						"type": "string"
 					}

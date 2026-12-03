@@ -666,6 +666,54 @@ describe("Unit test for: BL - Git", () => {
 				done();
 			});
 		});
+		
+		it("fail - get getRepoFile account stored with a bitbucket provider", (done) => {
+			BL.modelObj = {
+				getAccount: (nullObject, cb) => {
+					return cb(null, {
+						_id: "5e37f43f9248dc603616f7e7",
+						owner: "RaghebAD",
+						accountType: "personal",
+						access: "private",
+						provider: "bitbucket",
+						domain: "bitbucket.org",
+						label: "RaghebAD",
+						type: "account",
+						metadata: {
+							organizations: [
+								"soajs",
+								"HerronTech"
+							]
+						},
+						GID: 1,
+						token: "1",
+						tokenId: 1
+					});
+				}
+			};
+			BL.drivers = {
+				"github": Github
+			};
+			function Github() {
+				this.getFile = (data, cb) => {
+					return cb(null, {
+						content: JSON.stringify({data: "test"})
+					});
+				};
+			}
+			let inputmaskData = {
+				"accountId": "5e37f43f9248dc603616f7e7",
+				"repo": "RaghebAd/soajs.test",
+				"filepath": "soa.json",
+				"branch": "master"
+			};
+			soajs.inputmaskData = inputmaskData;
+			BL.getRepoFile(soajs, inputmaskData, (err) => {
+				assert.ok(err);
+				assert.deepEqual(err.code, 603);
+				done();
+			});
+		});
 	});
 	
 	describe("Testing get getBranches", () => {

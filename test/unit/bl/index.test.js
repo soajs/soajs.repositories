@@ -11,6 +11,7 @@
 
 const helper = require("../../helper.js");
 const BL = helper.requireModule('bl/index.js');
+const assert = require('assert');
 
 describe("Unit test for: BLs", () => {
 	
@@ -63,6 +64,14 @@ describe("Unit test for: BLs", () => {
 			BL.init(soajs, soajs.config, () => {
 				done();
 			});
+		});
+		
+		it("Success - only the github driver is loaded, a stored bitbucket provider has no driver", (done) => {
+			assert.deepStrictEqual(Object.keys(BL.git.drivers), ["github"]);
+			assert.strictEqual(BL.git.mp.getDriver({"provider": "bitbucket"}), null);
+			assert.strictEqual(BL.git.mp.getDriver({"provider": "bitbucket_enterprise"}), null);
+			assert.ok(BL.git.mp.getDriver({"provider": "github", "token": "1"}));
+			done();
 		});
 	});
 	
