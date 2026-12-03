@@ -7,7 +7,7 @@
  */
 
 "use strict";
-const request = require('request');
+const request = require("../../lib/request.js");
 
 function requester(options, cb) {
 	options.json = true;

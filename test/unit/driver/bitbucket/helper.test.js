@@ -292,6 +292,8 @@ describe("Unit test for: Drivers - bitbucket, helper", () => {
 					pagelen: data.pagelen,
 					page: data.page
 				})
+				// answered twice: the expired token, then the repositories after the refresh
+				.times(2)
 				.reply((uri, requestBody, cb) => {
 					count++;
 					if (count === 1) {

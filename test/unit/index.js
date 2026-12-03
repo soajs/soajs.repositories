@@ -32,6 +32,7 @@ describe("Starting Unit test", () => {
 	
 	it("Unit test for Lib", (done) => {
 		require("./lib/index.test.js");
+		require("./lib/request.test.js");
 		
 		require("./lib/catalog/config/index.js");
 		require("./lib/catalog/custom/index.js");
